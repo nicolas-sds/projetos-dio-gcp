@@ -1,0 +1,19 @@
+steps:
+  - id: tf-init
+    name: hashicorp/terraform:1.9
+    dir: cicd-cloudbuild-terraform
+    args: ['init', '-input=false', '-backend-config=bucket=${PROJECT_ID}-tfstate']
+
+  - id: tf-plan
+    name: hashicorp/terraform:1.9
+    dir: cicd-cloudbuild-terraform
+    env: ['TF_VAR_project_id=${PROJECT_ID}']
+    args: ['plan', '-input=false', '-out=tfplan']
+
+  - id: tf-apply
+    name: hashicorp/terraform:1.9
+    dir: cicd-cloudbuild-terraform
+    args: ['apply', '-input=false', 'tfplan']
+
+options:
+  logging: CLOUD_LOGGING_ONLY
